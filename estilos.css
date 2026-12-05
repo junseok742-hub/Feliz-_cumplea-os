@@ -1,0 +1,53 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f7f0e8 linear-gradient(115deg,#fff6 20%,#d9c5b41f 38%,#fff5 55%,#d9c5b426 75%,#fff4);background-attachment:fixed;font-family:'Cormorant Garamond',Georgia,serif;color:#8a7466;text-align:center;overflow-x:hidden}
+body.cerrado{overflow:hidden;height:100vh}
+main{max-width:430px;margin:auto;position:relative}
+svg{display:block;overflow:visible}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+#intro{position:fixed;inset:0;z-index:10;background:#f3e9de;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s .9s,visibility 0s 1.7s;border:0;width:100%;cursor:pointer;font:inherit;color:inherit}
+#intro.abre{opacity:0;visibility:hidden}
+#intro h2{font-size:2.1rem;color:#4a342c}
+.sobre{position:relative;width:min(78vw,300px);aspect-ratio:300/190;filter:drop-shadow(0 12px 14px #7553403d);perspective:800px;animation:flota 3s ease-in-out infinite}
+.sobre>svg:not(.sello){width:100%;height:100%}
+.solapa{position:absolute;inset:0 0 auto;height:60%;background:#f2ded0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;border-top:2px solid #d3ac97}
+.sello{position:absolute;width:26%;left:37%;top:42%;transition:opacity .4s}
+.abre .solapa{transform:rotateX(180deg)} .abre .sello{opacity:0}
+.toca{font-style:italic;font-size:1.25rem;color:#b29458;animation:pulso 1.8s infinite}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:105px 16px 120px;position:relative}
+.pop{position:absolute;top:0;width:46%} .pop.d{right:0;transform:scaleX(-1)} .pop.i{left:0}
+h1{color:#a58542;font-size:5rem;line-height:1;text-shadow:0 1px 0 #fff}
+h1 small{display:block;font:italic 500 2.3rem 'Cormorant Garamond',Georgia,serif;color:#5d4a40}
+.torta{width:min(76%,310px,42vh);margin:12px 0 18px}
+.llama{transform-box:fill-box;transform-origin:bottom;animation:llama .5s ease-in-out infinite alternate}
+.mas{font-style:italic;font-size:1.1rem;animation:pulso 1.8s infinite}
+.banderines{width:100%;margin:10px 0 50px}
+.carta{margin:0 18px;padding:34px 20px 26px;background:#fffdf8d9;border:1px solid #d8c093;outline:1px dashed #d8c093;outline-offset:-8px;border-radius:14px;box-shadow:0 8px 24px #8a6a4a1f;font-size:1.13rem;line-height:1.9}
+.carta p{margin-bottom:26px} em{color:#b08d45}
+.regalos{width:100%;margin-top:10px}
+.firma{font-size:2rem;color:#a58542;margin-top:8px}
+.fin{height:190px}
+.gi,.gd{position:fixed;bottom:-8px;width:min(27vw,125px);z-index:2;pointer-events:none;animation:flota 4s ease-in-out infinite}
+.gi{left:max(0px,calc(50% - 215px))} .gd{right:max(0px,calc(50% - 215px));animation-delay:-2s}
+.gd svg{transform:scaleX(-1)}
+.rev{opacity:0;transform:translateY(35px);transition:1s} .rev.ver{opacity:1;transform:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+@keyframes flota{50%{transform:translateY(-8px)}}
+@keyframes pulso{50%{opacity:.45}}
+@keyframes llama{to{transform:scale(.85,1.12) rotate(5deg)}}
+#sonido{position:fixed;top:12px;right:12px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid #d8c093;background:#fffdf8e6;font-size:1.2rem;cursor:pointer}
+#sonido[hidden]{display:none}
+
+/* Adaptación a celulares */
+h1{font-size:clamp(3.4rem,20vw,5rem)}
+h1 small{font-size:clamp(1.6rem,9vw,2.3rem)}
+#intro h2{font-size:clamp(1.6rem,8vw,2.1rem);padding:0 12px}
+.hero{min-height:100dvh}
+@media (max-width:360px){.carta{margin:0 10px;padding:28px 14px 22px;font-size:1rem}.gi,.gd{width:22vw}}
+@media (orientation:landscape) and (max-height:500px){
+  #intro{gap:12px}
+  .sobre{width:min(40vw,60vh)}
+  .hero{padding:24px 16px}
+  .pop{width:24%}
+  .torta{width:min(60%,60vh)}
+  .gi,.gd{width:80px;opacity:.8}
+}
